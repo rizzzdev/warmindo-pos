@@ -1,0 +1,1 @@
+import{r as b,e as m,F as g,g as n,h as $}from"./DqA2nQ2h.js";import{c as y}from"./DoH5N-fu.js";function h(t,i,f,o,s,_){b(i,()=>{var e;var r=!1,u=(e=m)==null?void 0:e[g];n(()=>{if(!r){var[c,v]=y(f);if(!v){var p=o(),a=!1,d=n(()=>{a||c[p]});if(a=!0,d.deps===null){var l=`${u}:${s}:${_}`;$(t,l),r=!0}}}})})}export{h as v};

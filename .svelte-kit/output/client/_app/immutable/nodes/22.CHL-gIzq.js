@@ -1,0 +1,1 @@
+import{c as t,l as s}from"../chunks/u5b5JhIU.js";import"../chunks/iyRjDReK.js";import{p,b as n,a as m,F as c}from"../chunks/DqA2nQ2h.js";import{K as i}from"../chunks/BsH1jmK0.js";e[c]="src/routes/owner/kds/+page.svelte";function e(o,a){t(new.target),p(a,!1,e);var r={...s()};return n(()=>i(o,{role:"owner"}),"component",e,5,0,{componentTag:"KdsView"}),m(r)}export{e as component};

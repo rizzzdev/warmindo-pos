@@ -1,0 +1,12 @@
+node_modules
+.git
+.gitignore
+.env
+.env.*
+!.env.production.example
+.svelte-kit
+build
+tests
+*.log
+.DS_Store
+Thumbs.db

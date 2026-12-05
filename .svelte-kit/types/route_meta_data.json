@@ -1,0 +1,84 @@
+{
+	"/": [],
+	"/api/auth/login": [
+		"src/routes/api/auth/login/+server.ts"
+	],
+	"/api/auth/logout": [
+		"src/routes/api/auth/logout/+server.ts"
+	],
+	"/api/auth/me": [
+		"src/routes/api/auth/me/+server.ts"
+	],
+	"/api/cashflows": [
+		"src/routes/api/cashflows/+server.ts"
+	],
+	"/api/cashflows/summary": [
+		"src/routes/api/cashflows/summary/+server.ts"
+	],
+	"/api/customers": [
+		"src/routes/api/customers/+server.ts"
+	],
+	"/api/ingredients": [
+		"src/routes/api/ingredients/+server.ts"
+	],
+	"/api/ingredients/[id]": [
+		"src/routes/api/ingredients/[id]/+server.ts"
+	],
+	"/api/kds": [
+		"src/routes/api/kds/+server.ts"
+	],
+	"/api/kds/[id]": [
+		"src/routes/api/kds/[id]/+server.ts"
+	],
+	"/api/menu-items": [
+		"src/routes/api/menu-items/+server.ts"
+	],
+	"/api/menu-items/[id]": [
+		"src/routes/api/menu-items/[id]/+server.ts"
+	],
+	"/api/orders": [
+		"src/routes/api/orders/+server.ts"
+	],
+	"/api/orders/summary": [
+		"src/routes/api/orders/summary/+server.ts"
+	],
+	"/api/shifts": [
+		"src/routes/api/shifts/+server.ts"
+	],
+	"/api/shifts/[id]": [
+		"src/routes/api/shifts/[id]/+server.ts"
+	],
+	"/api/stock-opnames": [
+		"src/routes/api/stock-opnames/+server.ts"
+	],
+	"/api/store-profile": [
+		"src/routes/api/store-profile/+server.ts"
+	],
+	"/api/users": [
+		"src/routes/api/users/+server.ts"
+	],
+	"/api/users/[id]": [
+		"src/routes/api/users/[id]/+server.ts"
+	],
+	"/cashier": [],
+	"/cashier/casheer": [],
+	"/cashier/customers-loyalty": [],
+	"/cashier/history": [],
+	"/cashier/pos": [],
+	"/cooker": [],
+	"/cooker/inventory": [],
+	"/cooker/kds": [],
+	"/login": [],
+	"/owner": [],
+	"/owner/audit-reports": [],
+	"/owner/casheer": [],
+	"/owner/cashflow": [],
+	"/owner/cashier-management": [],
+	"/owner/customers-loyalty": [],
+	"/owner/inventory": [],
+	"/owner/kds": [],
+	"/owner/menu-management": [],
+	"/owner/pos": [],
+	"/owner/shift-schedule": [],
+	"/owner/store-profile": []
+}

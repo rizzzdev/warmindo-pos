@@ -1,0 +1,117 @@
+name: warmindo-pos
+
+services:
+  app:
+    container_name: warmindo_app
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    env_file:
+      - .env.production
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - HOST=0.0.0.0
+      - ORIGIN=https://warmindo-pos.rizzz.dev
+      - DATABASE_URL=postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-warmindopos}
+      - REDIS_URL=redis://redis:6379
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+    deploy:
+      resources:
+        limits:
+          cpus: '0.60'
+          memory: 350M
+        reservations:
+          memory: 128M
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - warmindo_internal
+      - traefik_web
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=traefik_web"
+      - "traefik.http.routers.warmindo-pos.rule=Host(`warmindo-pos.rizzz.dev`)"
+      - "traefik.http.routers.warmindo-pos.entrypoints=websecure"
+      - "traefik.http.routers.warmindo-pos.tls=true"
+      - "traefik.http.routers.warmindo-pos.tls.certresolver=letsencrypt"
+      - "traefik.http.services.warmindo-pos.loadbalancer.server.port=3000"
+
+  postgres:
+    container_name: warmindo_db
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-warmindopos}
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      TZ: Asia/Jakarta
+    deploy:
+      resources:
+        limits:
+          cpus: '0.30'
+          memory: 250M
+        reservations:
+          memory: 64M
+    command: >
+      postgres
+      -c max_connections=20
+      -c shared_buffers=64MB
+      -c effective_cache_size=128MB
+      -c maintenance_work_mem=16MB
+      -c work_mem=4MB
+      -c wal_buffers=2MB
+      -c checkpoint_completion_target=0.9
+      -c random_page_cost=1.1
+      -c effective_io_concurrency=200
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    networks:
+      - warmindo_internal
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres} -d ${POSTGRES_DB:-warmindopos}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  redis:
+    container_name: warmindo_redis
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: redis-server --maxmemory 64mb --maxmemory-policy allkeys-lru --save ""
+    deploy:
+      resources:
+        limits:
+          cpus: '0.10'
+          memory: 100M
+        reservations:
+          memory: 16M
+    volumes:
+      - redisdata:/data
+    networks:
+      - warmindo_internal
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+      start_period: 5s
+
+volumes:
+  pgdata:
+    name: warmindo_pgdata
+  redisdata:
+    name: warmindo_redisdata
+
+networks:
+  warmindo_internal:
+    name: warmindo_internal
+    driver: bridge
+  traefik_web:
+    external: true

@@ -1,0 +1,1 @@
+import{c as t,l as s}from"../chunks/u5b5JhIU.js";import"../chunks/iyRjDReK.js";import{p,b as c,a as m,F as n}from"../chunks/DqA2nQ2h.js";import{K as i}from"../chunks/BsH1jmK0.js";e[n]="src/routes/cooker/kds/+page.svelte";function e(o,a){t(new.target),p(a,!1,e);var r={...s()};return c(()=>i(o,{role:"cooker"}),"component",e,5,0,{componentTag:"KdsView"}),m(r)}export{e as component};

@@ -1,0 +1,1 @@
+function r(n,o){if(typeof window>"u")return;const c=new Blob([n],{type:"text/csv;charset=utf-8;"}),t=URL.createObjectURL(c),e=document.createElement("a");e.href=t,e.download=o,e.click(),URL.revokeObjectURL(t)}export{r as d};
